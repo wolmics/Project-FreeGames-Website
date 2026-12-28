@@ -7,15 +7,18 @@
 <meta name="description" content="Free games, fresh off the shelf. A small scanner checks Steam, Epic Games, GOG and other stores for free game drops.">
 <meta name="theme-color" content="#f3f4ef">
 <script>
-  // Apply a remembered light/dark choice before the first paint, so the page never flashes the wrong theme.
-  try {
-    var savedTheme = localStorage.getItem("wolmics-theme");
-    if (savedTheme === "light" || savedTheme === "dark") {
-      document.documentElement.dataset.theme = savedTheme;
-      var themeMeta = document.querySelector('meta[name="theme-color"]');
-      if (themeMeta) themeMeta.setAttribute("content", savedTheme === "dark" ? "#1b1e20" : "#f3f4ef");
-    }
-  } catch (err) {}
+  // Pick the theme before the first paint, so the page never flashes the wrong one:
+  // a remembered choice wins, otherwise the browser's color-scheme preference decides (light by default).
+  (function () {
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem("wolmics-theme"); } catch (err) {}
+    var theme = savedTheme === "light" || savedTheme === "dark"
+      ? savedTheme
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = theme;
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#1b1e20" : "#f3f4ef");
+  })();
 </script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>

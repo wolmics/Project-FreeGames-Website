@@ -29,7 +29,7 @@
 - **Next to end.** The deal that ends first sits beside the headline, so short drops do not slip by.
 - **Find it fast.** Filter by store, search by name, and sort by *Ending soonest*, *Biggest saving* or *A – Z*.
 - **Claim or open in the app.** Each card links to the store page. Steam and Epic Games cards also have a button that opens the deal in the desktop app.
-- **Light and dark.** The page follows the system theme, and the toggle remembers your choice.
+- **Light and dark.** Light by default, dark when your browser asks for it. The toggle overrides that and remembers your choice.
 - **Live updates.** The shelf reloads every 5 minutes without a page reload. New drops get a short *New* tag, and each card shows a countdown to its end.
 - **No cookies, no analytics, no trackers.** No third-party scripts, fonts or stylesheets. The only thing stored on your device is your light/dark choice (`wolmics-theme` in `localStorage`).
 - **Self-hosted assets.** Fonts (Fraunces and Inter) and icons come from this repo. Game cover art is loaded from the stores' image servers.
